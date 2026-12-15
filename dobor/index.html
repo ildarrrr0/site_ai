@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Добор в группы для языковых школ — idmAI</title>
+<meta name="description" content="Добор в группы из тех, кто у вас уже учился и перестал ходить. Школа пишет сама, по своей базе — я собираю систему: сегменты, тексты, график, скрипты для звонков.">
+<meta name="theme-color" content="#13100d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  --bg: #13100d; --panel: #1c1814; --deep: #0d0b09; --raise2: #241f19;
+  --text: #f2ece2; --dim: #b5aa9a; --muted: #8e8375; --line: #272119; --line2: #3b3227;
+  --accent: #ff5a1f; --sand: #d8b47a;
+  --sand-soft: rgba(216, 180, 122, .12); --sand-line: rgba(216, 180, 122, .22); --sand-strong: rgba(216, 180, 122, .45);
+  --pad: clamp(16px, 5vw, 64px); --gap: clamp(16px, 2.4vw, 32px);
+  --sec: clamp(76px, 10vw, 140px); --blk: clamp(48px, 6.6vw, 96px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--text); overflow-x: hidden;
+  font-family: "Onest", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1328px; margin: 0 auto; padding: 0 var(--pad); }
+section { padding: var(--sec) 0; }
+#calc, #price { background: var(--panel); }
+#own { background: var(--deep); }
+.blk { margin-top: var(--blk); }
+.mt { margin-top: clamp(28px, 3.4vw, 44px); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px var(--gap); }
+.lbl { color: var(--sand); }
+.lbl .n { display: block; margin-bottom: 14px; font-size: clamp(30px, 3.2vw, 44px); font-weight: 500; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.pl, .eyebrow {
+  display: inline-block; padding: 6px 11px 5px; border: 1px solid var(--sand-line); border-radius: 3px;
+  background: var(--panel); color: var(--sand);
+  font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase;
+}
+#calc .pl, #price .pl { background: var(--bg); }
+.eyebrow { margin-bottom: clamp(18px, 2.2vw, 26px); }
+
+h1, h2 { font-weight: 700; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 86px); max-width: 13em; }
+h2 { font-size: clamp(32px, 4.8vw, 64px); max-width: 15em; }
+h3 { font-weight: 500; letter-spacing: -.02em; }
+p { text-wrap: pretty; }
+.lead { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.45; color: var(--dim); max-width: 32em; }
+.txt { max-width: 34em; }
+.txt p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--dim); }
+.txt p + p { margin-top: .9em; }
+.cap { font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 22px; }
+.logo { font-weight: 700; font-size: 19px; letter-spacing: -.04em; text-decoration: none; }
+.top nav { display: flex; gap: clamp(18px, 3vw, 36px); font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.top nav a:hover { color: var(--text); }
+
+/* Hero */
+.hero { padding-top: clamp(36px, 6vw, 96px); }
+.hero .lead { margin-top: clamp(24px, 3vw, 36px); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 4vw, 52px); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 58px; padding: 0 30px; border: 1px solid var(--line2); border-radius: 2px;
+  font-size: 16px; font-weight: 500; text-decoration: none; color: var(--text);
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.btn-a { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn-a:hover { background: var(--text); border-color: var(--text); }
+.btn-o:hover { border-color: var(--text); }
+.hero-meta { margin-top: 20px; font-size: 15px; color: var(--muted); }
+.hero-meta span { color: var(--line2); margin: 0 .5em; }
+
+/* 01 */
+.big { font-size: clamp(30px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; max-width: 16em; text-wrap: balance; }
+.tiles { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tiles li { padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line2); border-radius: 4px; background: var(--panel); min-width: 0; }
+.tiles .tn { display: block; color: var(--sand); font-size: 14px; font-weight: 500; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+.tiles h3 { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.2; margin-bottom: 10px; }
+.tiles p { color: var(--dim); font-size: 16px; }
+
+/* 02 calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px var(--gap); }
+.field + .field { margin-top: clamp(26px, 3vw, 36px); }
+.field label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 16px; color: var(--dim); }
+.field output { color: var(--text); font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.field input[type=range] { display: block; width: 100%; margin-top: 12px; accent-color: var(--accent); cursor: pointer; height: 28px; }
+.money { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; border-bottom: 2px solid var(--sand); max-width: 260px; }
+.money input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 4px 0 6px;
+  font-size: clamp(26px, 2.8vw, 34px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+}
+.money span { color: var(--muted); font-size: 20px; }
+.money:focus-within { border-bottom-color: var(--text); }
+.out { display: grid; gap: clamp(24px, 3vw, 36px); align-content: start; padding: clamp(24px, 3.4vw, 44px); background: var(--deep); border-radius: 4px; min-width: 0; }
+.out-row { min-width: 0; }
+.out-row + .out-row { padding-top: clamp(22px, 2.8vw, 32px); border-top: 1px solid var(--line2); }
+.out-k { font-size: clamp(17px, 1.6vw, 20px); color: var(--dim); }
+.out-v { display: block; margin-top: 10px; white-space: nowrap; overflow: hidden; font-weight: 700; line-height: .95; letter-spacing: -.055em; font-variant-numeric: tabular-nums lining-nums; }
+.out-v .cur { font-size: .42em; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: .18em; }
+.v1 { font-size: clamp(44px, 5.6vw, 76px); color: var(--accent); }
+.v2 { font-size: clamp(52px, 7.4vw, 108px); }
+.calc-note { margin-top: 20px; max-width: 46em; }
+
+/* 03 steps */
+.how { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); }
+.how li { border-top: 1px solid var(--line); padding: 26px 0 30px; display: grid; grid-template-columns: clamp(52px, 5vw, 72px) minmax(0, 1fr); gap: 0 14px; }
+.how .hn { color: var(--sand); font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.how h3 { font-size: clamp(20px, 2vw, 25px); line-height: 1.2; margin-bottom: 10px; }
+.how p { color: var(--dim); font-size: 16px; }
+
+/* 04 what stays */
+.own-box { border: 1px solid var(--accent); border-radius: 4px; background: var(--raise2); padding: clamp(24px, 4vw, 56px); display: grid; gap: clamp(22px, 2.6vw, 32px); }
+.own-box p { font-size: clamp(20px, 2.3vw, 28px); line-height: 1.38; letter-spacing: -.02em; color: var(--dim); max-width: 30em; }
+.own-box p + p { padding-top: clamp(22px, 2.6vw, 32px); border-top: 1px solid var(--line2); }
+.own-box b { color: var(--text); font-weight: 700; }
+
+/* 05 price */
+.card { max-width: 680px; margin: 0 auto; padding: clamp(24px, 4.4vw, 56px); border: 1px solid var(--accent); border-radius: 4px; background: var(--raise2); }
+.sum { font-size: clamp(60px, 11vw, 132px); font-weight: 700; line-height: .86; letter-spacing: -.06em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.sum .cur { font-size: .4em; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: .18em; }
+.sum-sub { margin-top: 16px; font-size: clamp(18px, 1.8vw, 22px); color: var(--dim); }
+.k { margin-top: clamp(26px, 3vw, 36px); font-size: 13px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--sand); }
+.incl { list-style: none; margin-top: 10px; }
+.incl li { position: relative; padding: 10px 0 10px 18px; border-top: 1px solid var(--line2); font-size: 17px; line-height: 1.45; }
+.incl li::before { content: ""; position: absolute; left: 2px; top: 1.1em; width: 6px; height: 6px; border-radius: 50%; background: var(--sand); }
+.pay { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--sand-line); color: var(--dim); }
+.card .btns { margin-top: 28px; }
+
+/* 06 */
+.calm p { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.4; letter-spacing: -.018em; color: var(--dim); max-width: 32em; }
+.calm p + p { margin-top: 1em; }
+
+/* 07 FAQ */
+.faq { border-bottom: 1px solid var(--line); }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 24px 48px 24px 0; font-size: clamp(19px, 2vw, 24px); font-weight: 500; letter-spacing: -.018em; line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 20px; font-size: 28px; line-height: 1; color: var(--sand); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--dim); max-width: 38em; padding: 0 48px 28px 0; }
+
+/* Case slot: hidden until it has content */
+.case-slot:empty { display: none; }
+
+/* Footer */
+footer.foot { background: var(--deep); padding: clamp(48px, 6vw, 80px) 0 48px; }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.foot-links a { text-decoration: none; }
+.foot-links .home { color: var(--sand); }
+.foot-links a:not(.btn):hover { color: var(--sand); }
+.foot-phone { font-size: clamp(18px, 2vw, 22px); font-weight: 500; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.foot-req { margin-top: 32px; font-size: 13px; line-height: 1.7; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.foot-req a { text-decoration: none; }
+.foot-req a:hover { color: var(--text); }
+
+/* Reveal: opacity only */
+.js .rv { opacity: 0; transition: opacity .9s ease; }
+.js .rv.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .rv { opacity: 1; transition: none; } }
+
+@media (max-width: 520px) { .btns .btn { flex: 1 1 100%; } .top nav .hide-s { display: none; } }
+@media (min-width: 760px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  body { font-size: 18px; }
+  .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 0; }
+  .lbl { grid-column: 1 / 4; padding-top: .2em; }
+  .main { grid-column: 4 / 13; }
+  .calc { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .calc-in { grid-column: 1 / 7; }
+  .out { grid-column: 7 / 13; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="logo" href="/">idmAI</a>
+  <nav aria-label="Навигация">
+    <a href="/" class="hide-s">Главная</a>
+    <a href="#price">Цена</a>
+    <a href="https://t.me/ildaridm" target="_blank" rel="noopener">Telegram</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- Первый экран -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Добор в группы для языковых школ</p>
+    <h1>Группа стартует при наборе от&nbsp;трёх. Вот откуда взять этих троих.</h1>
+    <p class="lead">Добор в&nbsp;группы из&nbsp;тех, кто у&nbsp;вас уже учился и&nbsp;перестал ходить. Школа пишет сама, по&nbsp;своей базе&nbsp;— я&nbsp;собираю систему: сегменты, тексты, график, скрипты для звонков.</p>
+    <div class="btns">
+      <a class="btn btn-a" href="https://t.me/ildaridm" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-o" href="https://wa.me/79337659731" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="hero-meta">40&nbsp;000&nbsp;₽<span>·</span>под январский набор<span>·</span>база остаётся у&nbsp;вас</p>
+  </div>
+</section>
+
+<!-- 01. Проблема -->
+<section id="problem">
+  <div class="wrap grid">
+    <div class="lbl rv"><span class="n">01</span><span class="pl">Проблема</span></div>
+    <div class="main">
+      <h2 class="big rv">У каждой школы, которая работает больше года, есть вторая база.</h2>
+      <div class="txt mt rv">
+        <p>Те, кто закончил уровень и&nbsp;не&nbsp;продлил. Кто пропал на&nbsp;два месяца и&nbsp;не&nbsp;вернулся. Кто записался на&nbsp;пробное и&nbsp;не&nbsp;дошёл. Они лежат в&nbsp;CRM, и&nbsp;с&nbsp;ними не&nbsp;работает никто&nbsp;— потому что некогда и&nbsp;непонятно, что им&nbsp;писать.</p>
+        <p>При этом набирать их&nbsp;дешевле, чем новых: им&nbsp;не&nbsp;надо объяснять, кто вы, они знают преподавателей и&nbsp;уже платили вам деньги.</p>
+      </div>
+      <ul class="tiles blk rv">
+        <li><span class="tn">1</span><h3>Место в&nbsp;идущей группе стоит школе почти ноль</h3><p>Преподаватель и&nbsp;аренда оплачены, занятие всё равно состоится. Абонемент вернувшегося идёт почти чистым.</p></li>
+        <li><span class="tn">2</span><h3>Январь и&nbsp;август&nbsp;— основной набор года</h3><p>Остальные месяцы добирают. Если группа не&nbsp;стартовала в&nbsp;январе, она часто не&nbsp;стартует вообще.</p></li>
+        <li><span class="tn">3</span><h3>Реклама дорожает каждый год</h3><p>А база у&nbsp;вас уже есть, и&nbsp;за&nbsp;неё вы&nbsp;уже заплатили.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 02. Калькулятор -->
+<section id="calc">
+  <div class="wrap">
+    <div class="grid">
+      <div class="lbl rv"><span class="n">02</span><span class="pl">Калькулятор</span></div>
+      <div class="main"><h2 class="rv">Посчитайте на&nbsp;своих цифрах</h2></div>
+    </div>
+    <div class="calc blk rv">
+      <div class="calc-in">
+        <div class="field">
+          <label for="base"><span>Человек в&nbsp;базе за&nbsp;всё время</span><output id="baseOut" for="base">300</output></label>
+          <input type="range" id="base" min="50" max="2000" step="1" value="300">
+        </div>
+        <div class="field">
+          <label for="check"><span>Средний абонемент в&nbsp;месяц, ₽</span></label>
+          <div class="money"><input type="text" id="check" inputmode="numeric" autocomplete="off" value="7&#160;000" aria-label="Средний абонемент в месяц, рублей"><span>₽</span></div>
+        </div>
+        <div class="field">
+          <label for="months"><span>Сколько месяцев в&nbsp;среднем занимается ученик</span><output id="monthsOut" for="months">4</output></label>
+          <input type="range" id="months" min="1" max="12" step="1" value="4">
+        </div>
+        <div class="field">
+          <label for="back"><span>Сколько человек вернулось</span><output id="backOut" for="back">10</output></label>
+          <input type="range" id="back" min="1" max="30" step="1" value="10">
+        </div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="out-row">
+          <p class="out-k">Один вернувшийся приносит</p>
+          <p class="out-v v1" id="vOne"><span class="v">28&nbsp;000</span><span class="cur">₽</span></p>
+          <p class="out-k" style="margin-top:8px">за курс</p>
+        </div>
+        <div class="out-row">
+          <p class="out-k"><span id="vN">10</span> <span id="vWord">вернувшихся</span>&nbsp;—</p>
+          <p class="out-v v2" id="vAll"><span class="v">280&nbsp;000</span><span class="cur">₽</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="cap calc-note rv">Это ваша арифметика, а&nbsp;не&nbsp;прогноз. Сколько вернётся&nbsp;— зависит от&nbsp;базы, и&nbsp;честно посчитать это можно только после разбора.</p>
+  </div>
+</section>
+
+<!-- 03. Как это работает -->
+<section id="how">
+  <div class="wrap grid">
+    <div class="lbl rv"><span class="n">03</span><span class="pl">Как это работает</span></div>
+    <div class="main">
+      <ol class="how rv">
+        <li><span class="hn">01</span><div><h3>Выгрузка без персональных данных</h3><p>Из CRM выгружается только то, что нужно для разбора: уровень, даты занятий, даты платежей, когда человек пропал. Без имён и&nbsp;телефонов&nbsp;— для сегментации они не&nbsp;нужны, а&nbsp;ваши данные остаются вашими.</p></div></li>
+        <li><span class="hn">02</span><div><h3>Сегментация по&nbsp;понятным правилам</h3><p>Никакого чёрного ящика. Закончил уровень и&nbsp;не&nbsp;продлил меньше полугода назад&nbsp;— один сегмент. Бросил в&nbsp;середине уровня&nbsp;— другой, у&nbsp;него была причина. Записался на&nbsp;пробное и&nbsp;не&nbsp;дошёл&nbsp;— третий. Ушёл больше года назад&nbsp;— четвёртый. Правила я&nbsp;показываю, и&nbsp;вы&nbsp;можете с&nbsp;ними спорить.</p></div></li>
+        <li><span class="hn">03</span><div><h3>Привязка к&nbsp;вашему расписанию</h3><p>Каждому сегменту&nbsp;— конкретная группа с&nbsp;датой старта и&nbsp;преподавателем. Закончил A1 у&nbsp;Анабелы&nbsp;— ему продолжение с&nbsp;19 января. Не&nbsp;«у&nbsp;нас начинается набор», а&nbsp;«вот ваша группа».</p></div></li>
+        <li><span class="hn">04</span><div><h3>Тексты под каждый сегмент</h3><p>Не рассылка про скидку. Человеку пишут про его уровень, его преподавателя и&nbsp;конкретную дату. Тексты пишутся в&nbsp;вашем тоне, по&nbsp;вашим же&nbsp;скриптам продаж.</p></div></li>
+        <li><span class="hn">05</span><div><h3>Цепочка, а&nbsp;не&nbsp;одно сообщение</h3><p>Сообщение, через два дня звонок, через неделю напоминание. Звонок обязателен&nbsp;— он&nbsp;даёт возврат в&nbsp;несколько раз выше переписки. Скрипт для администратора я&nbsp;пишу.</p></div></li>
+        <li><span class="hn">06</span><div><h3>Таблица замера</h3><p>Сколько в&nbsp;базе, сколько по&nbsp;сегментам, сколько отправлено, сколько ответили, сколько вернулись, сколько заплатили. Вы&nbsp;видите результат в&nbsp;цифрах, а&nbsp;не&nbsp;на&nbsp;словах.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04. Что остаётся у вас -->
+<section id="own">
+  <div class="wrap grid">
+    <div class="lbl rv"><span class="n">04</span><span class="pl">Что остаётся у вас</span></div>
+    <div class="main">
+      <div class="own-box rv">
+        <p><b>Базу я&nbsp;не&nbsp;трогаю.</b> Выгрузка обезличенная, имён и&nbsp;телефонов я&nbsp;не&nbsp;вижу. Пишете и&nbsp;звоните вы, из&nbsp;своих аккаунтов, своим людям.</p>
+        <p><b>Система остаётся у&nbsp;вас.</b> Сегменты, тексты, скрипты, график&nbsp;— всё передаётся вам. В&nbsp;следующий раз сможете прогнать сами, без меня.</p>
+        <p><b>Никакой подписки.</b> Это разовая работа, не&nbsp;абонемент, который надо продлевать.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05. Цена -->
+<section id="price">
+  <div class="wrap">
+    <div class="grid">
+      <div class="lbl rv"><span class="n">05</span><span class="pl">Цена</span></div>
+    </div>
+    <div class="card blk rv">
+      <div class="sum">40&nbsp;000<span class="cur">₽</span></div>
+      <p class="sum-sub">Разовая работа, 7–10&nbsp;дней</p>
+      <p class="k">Что входит:</p>
+      <ul class="incl">
+        <li>разбор базы и&nbsp;сегментация по&nbsp;правилам</li>
+        <li>привязка сегментов к&nbsp;вашему расписанию</li>
+        <li>тексты под каждый сегмент</li>
+        <li>скрипты для звонков администратора</li>
+        <li>график: кому, когда и&nbsp;в&nbsp;каком порядке</li>
+        <li>настройка отправки из&nbsp;ваших аккаунтов</li>
+        <li>таблица замера результата</li>
+        <li>две недели на&nbsp;связи после запуска</li>
+      </ul>
+      <p class="pay">Оплата пополам: половина в&nbsp;начале, половина при сдаче.</p>
+      <div class="btns"><a class="btn btn-a" href="https://t.me/ildaridm" target="_blank" rel="noopener">Написать в Telegram</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06. Чего я не обещаю -->
+<section id="promise">
+  <div class="wrap grid">
+    <div class="lbl rv"><span class="n">06</span><span class="pl">Чего я не обещаю</span></div>
+    <div class="main calm rv">
+      <p>Я не&nbsp;называю процент возврата заранее. Кто сколько вернёт&nbsp;— зависит от&nbsp;того, что лежит в&nbsp;базе, и&nbsp;честно это видно только после разбора.</p>
+      <p>Я не&nbsp;продаю автообзвон роботом. Пишут и&nbsp;звонят ваши люди&nbsp;— потому что человеку, который у&nbsp;вас учился, должен написать кто-то знакомый, а&nbsp;не&nbsp;робот.</p>
+      <p>Я не&nbsp;обещаю, что вернутся все. Часть ушла навсегда, и&nbsp;это нормально. Задача&nbsp;— найти тех, кто ушёл по&nbsp;случайности, а&nbsp;не&nbsp;по&nbsp;решению.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07. Вопросы -->
+<section id="faq">
+  <div class="wrap grid">
+    <div class="lbl rv"><span class="n">07</span><span class="pl">Вопросы</span></div>
+    <div class="main faq rv">
+      <details>
+        <summary>Это не&nbsp;будет выглядеть как спам?</summary>
+        <p>Нет. Каждому пишут про его уровень, его преподавателя и&nbsp;конкретную группу. Это не&nbsp;рассылка по&nbsp;всем подряд, а&nbsp;разные тексты для разных людей.</p>
+      </details>
+      <details>
+        <summary>У нас база в&nbsp;тетрадке / в&nbsp;Excel / в&nbsp;МойКласс</summary>
+        <p>Подойдёт любая, где видно уровень и&nbsp;даты. Если данных мало&nbsp;— разберём, что есть, и&nbsp;скажу честно, хватит ли.</p>
+      </details>
+      <details>
+        <summary>Сколько это займёт у&nbsp;нас времени?</summary>
+        <p>Выгрузка&nbsp;— полчаса. Дальше отправка и&nbsp;звонки по&nbsp;графику, который я&nbsp;соберу. Основная работа на&nbsp;мне.</p>
+      </details>
+      <details>
+        <summary>А можно сразу под январь?</summary>
+        <p>Да, но&nbsp;собирать надо в&nbsp;декабре: рассылка должна уйти до&nbsp;стартов групп, а&nbsp;они обычно в&nbsp;середине января.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="case-slot"><!-- сюда встанет кейс --></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-links">
+      <a class="btn btn-a" href="https://t.me/ildaridm" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-o" href="https://wa.me/79337659731" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="foot-phone" href="tel:+79957858451">+7&nbsp;995&nbsp;785-84-51</a>
+      <a class="home" href="/">Главная idm-ai.ru →</a>
+    </div>
+    <p class="foot-req">
+      <span>© idmAI</span>
+      <span>Самозанятый Давлетмуратов Ильдар Муратович</span>
+      <span>ИНН 773580583271</span>
+      <span>Email: <a href="mailto:ildardav909@gmail.com">ildardav909@gmail.com</a></span>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Появление блоков: только opacity
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Калькулятор: чек × месяцы, и то же × число вернувшихся
+  (function () {
+    var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fmt = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+    var $ = function (id) { return document.getElementById(id); };
+    var base = $('base'), months = $('months'), back = $('back'), check = $('check');
+    var CHECK_MIN = 0, CHECK_MAX = 1000000;
+
+    function checkVal() { var v = parseInt(check.value.replace(/\D/g, ''), 10) || 0; return Math.min(CHECK_MAX, Math.max(CHECK_MIN, v)); }
+
+    function fit(box, text) {
+      var v = box.querySelector('.v'), keep = v.textContent;
+      box.style.fontSize = '';
+      v.textContent = text;
+      if (box.scrollWidth > box.clientWidth) {
+        var size = parseFloat(getComputedStyle(box).fontSize);
+        box.style.fontSize = Math.floor(size * box.clientWidth / box.scrollWidth * 0.98) + 'px';
+      }
+      v.textContent = keep;
+    }
+    function tween(box, to) {
+      var v = box.querySelector('.v');
+      var from = box._v == null ? to : box._v;
+      box._v = to;
+      fit(box, fmt(Math.max(from, to)));
+      cancelAnimationFrame(box._raf);
+      if (REDUCED || from === to) { v.textContent = fmt(to); return; }
+      var t0 = performance.now();
+      var step = function (now) {
+        var p = Math.min(1, (now - t0) / 300), e = 1 - Math.pow(1 - p, 3);
+        v.textContent = fmt(from + (to - from) * e);
+        if (p < 1) box._raf = requestAnimationFrame(step); else fit(box, fmt(to));
+      };
+      box._raf = requestAnimationFrame(step);
+    }
+
+    function recalc() {
+      $('baseOut').textContent = fmt(+base.value);
+      $('monthsOut').textContent = months.value;
+      $('backOut').textContent = back.value;
+      var one = checkVal() * +months.value, n = +back.value;
+      tween($('vOne'), one);
+      tween($('vAll'), one * n);
+      $('vN').textContent = n;
+      $('vWord').textContent = (n % 10 === 1 && n % 100 !== 11) ? 'вернувшийся' : 'вернувшихся';
+    }
+
+    [base, months, back].forEach(function (el) { el.addEventListener('input', recalc); });
+    check.addEventListener('input', function () {
+      var d = check.value.replace(/\D/g, '').slice(0, 7);
+      if (d && +d > CHECK_MAX) d = String(CHECK_MAX);
+      check.value = d ? fmt(+d) : '';
+      recalc();
+    });
+    check.addEventListener('blur', function () { check.value = fmt(checkVal()); recalc(); });
+    recalc();
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { ['vOne', 'vAll'].forEach(function (id) { var b = $(id); fit(b, fmt(b._v)); }); }, 150); });
+  })();
+</script>
+</body>
+</html>
