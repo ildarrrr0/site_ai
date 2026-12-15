@@ -350,7 +350,13 @@ figcaption b { font-weight: 500; color: var(--text); }
 .solo-sum { margin: 10px 0 12px; font-size: clamp(28px, 3vw, 36px); font-weight: 700; line-height: 1; letter-spacing: -.045em; white-space: nowrap; font-variant-numeric: lining-nums; }
 .solo-sum .ot { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-right: .3em; }
 .solo-sum .cur { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-left: .2em; }
-.solo p:last-child { font-size: 15px; line-height: 1.5; color: var(--dim); }
+.solo > p:not(.solo-sum) { font-size: 15px; line-height: 1.5; color: var(--dim); }
+.solo-link { text-decoration: none; color: inherit; transition: border-color .2s, background-color .2s; }
+.solo-link:hover { border-color: var(--sand); background: var(--sand-soft); }
+.solo-more { margin-top: auto; padding-top: 16px; display: inline-flex; gap: .35em; font-size: 15px; font-weight: 500; color: var(--sand); }
+.solo-more span { display: inline-block; transition: transform .25s ease; }
+.solo-link:hover .solo-more span { transform: translateX(.25em); }
+@media (prefers-reduced-motion: reduce) { .solo-more span { transition: none; } }
 .solo-note { margin-top: 14px; }
 .packs-k { margin-top: clamp(40px, 5vw, 64px); }
 #price .packs-k + .price { margin-top: 12px; }
@@ -910,11 +916,12 @@ footer.foot { background: var(--deep); padding: 36px 0 48px; }
             <p class="solo-sum"><span class="ot">от</span>20&nbsp;000<span class="cur">₽</span></p>
             <p>От&nbsp;одностраничника до&nbsp;полного сайта школы: направления, преподаватели, расписание, заявка.</p>
           </div>
-          <div class="solo">
+          <a class="solo solo-link" href="dobor/">
             <h3>Реактивация</h3>
-            <p class="solo-sum">35&nbsp;000<span class="cur">₽</span></p>
+            <p class="solo-sum">40&nbsp;000<span class="cur">₽</span></p>
             <p>Находит в&nbsp;вашей базе учеников, которые закончили уровень и&nbsp;не&nbsp;вернулись, разбирает переписку по&nbsp;каждому и&nbsp;присылает готовое сообщение. Отправляете сами, автоматической рассылки нет.</p>
-          </div>
+            <span class="solo-more">Подробнее<span aria-hidden="true">→</span></span>
+          </a>
         </div>
         <p class="cap solo-note rv">Цена зависит от&nbsp;объёма. Точную называю после короткого созвона, когда понятно, что именно нужно.</p>
 
